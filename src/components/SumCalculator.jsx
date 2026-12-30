@@ -7,8 +7,9 @@ const SumCalculator = () => {
     const [sum, setSum] = useState(0);
 
     function handleChange(input){
-        if(!isNaN(input)){
-            setNumber(prev=> [...prev, input]);
+        const parsedValue = parseInt(e.target.value, 10);
+        if (!isNaN(parsedValue)) {
+          setNumbers((prevNumbers) => [...prevNumbers, parsedValue]);
         }
     }
 
@@ -25,7 +26,7 @@ const SumCalculator = () => {
   return (
     <div>
       <h1>Sum Calculator</h1>
-      <input type="number" onChange={(e)=>handleChange(Number(e.target.value))} />
+      <input type="number" onChange={handleChange} />
       <p>Sum: {sum}</p>
     </div>
   )
